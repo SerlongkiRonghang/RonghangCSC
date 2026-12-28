@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Login | Online Services Training</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <script>
+    (function () {
+      const pref = localStorage.getItem("portal_theme_mode") || "system";
+      const resolved =
+        pref === "system"
+          ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+          : pref;
+      document.documentElement.setAttribute("data-theme", resolved);
+      document.documentElement.setAttribute("data-theme-mode", pref);
+    })();
+  </script>
+</head>
+<body class="auth-body">
+  <div class="floating-theme-bar" role="group" aria-label="Theme selector">
+    <button type="button" class="theme-chip" data-theme-mode="light">☀️ Light</button>
+    <button type="button" class="theme-chip" data-theme-mode="dark">🌙 Dark</button>
+    <button type="button" class="theme-chip" data-theme-mode="system">💻 System</button>
+  </div>
+
+  <main class="auth-container">
+    <div class="auth-card auth-card-elevated">
+      <div class="auth-header">
+        <div class="brand-badge">🎓</div>
+        <h1>Service Training Portal</h1>
+        <p id="authSubtitle">Sign in to access your training workspace</p>
+      </div>
+
+      <div id="authAlert" class="alert hidden" role="alert"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="name@example.com" autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password" />
+        </div>
+
+        <div class="form-actions-row">
+          <button type="button" id="showResetBtn" class="link-btn">Forgot password?</button>
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block btn-lg">
+          <span class="btn-text">Sign In</span>
+          <span class="spinner hidden"></span>
+        </button>
+      </form>
+
+      <!-- Password Reset Form -->
+      <form id="resetForm" class="auth-form hidden">
+        <div class="form-group">
+          <label for="resetEmail">Registered Email Address</label>
+          <input type="email" id="resetEmail" required placeholder="name@example.com" autocomplete="email" />
+        </div>
+
+        <button type="submit" id="resetSubmitBtn" class="btn btn-primary btn-block btn-lg">
+          <span class="btn-text">Send Reset Link</span>
+          <span class="spinner hidden"></span>
+        </button>
+
+        <div class="form-actions-center">
+          <button type="button" id="backToLoginBtn" class="link-btn">← Back to Sign In</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="./js/auth.js"></script>
+</body>
+</html>
